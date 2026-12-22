@@ -129,6 +129,23 @@
     }).join("") + "</div>";
   }
 
+  // 개념도 (이미지가 아니라 테마에 맞춰 그리는 HTML 흐름도)
+  function diagramHTML(d) {
+    if (!d || !d.nodes || !d.nodes.length) return "";
+    var arrow = '<div class="dg-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 6l6 6-6 6"/></svg></div>';
+    var nodes = d.nodes.map(function (n, i) {
+      return '<div class="dg-node"><div class="dg-badge">' + (i + 1) + "</div>" +
+        '<div class="dg-t">' + esc(n.t) + "</div>" +
+        '<p class="dg-b">' + esc(n.b) + "</p>" +
+        (n.tag ? '<span class="dg-tag">' + esc(n.tag) + "</span>" : "") + "</div>";
+    }).join(arrow);
+    var lab = d.label ? '<span class="dg-eyebrow">' + esc(d.label) + "</span>" : "";
+    var note = d.note ? '<div class="dg-note"><span class="dg-check" aria-hidden="true">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>' +
+      "<p>" + esc(d.note) + "</p></div>" : "";
+    return '<div class="diagram">' + lab + '<div class="dg-flow">' + nodes + "</div>" + note + "</div>";
+  }
+
   function dataTags(p) { return ' data-tags="' + esc((p.tags || []).join("|")) + '"'; }
 
   function caseHTML(p) {
@@ -151,6 +168,7 @@
         stepsHTML(p.steps) +
         tableHTML(p.table) +
         imagesHTML(p) +
+        diagramHTML(p.diagram) +
         detailsHTML(p.details) +
         calloutHTML(p) +
       "</div></article>";
