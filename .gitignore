@@ -1,0 +1,16 @@
+# 실제 정보 버전은 절대 공개 저장소에 올리지 않는다. 집에서만 만들고 로컬에만 둔다.
+data/portfolio.real.js
+data/*.real.js
+
+# 실제 화면 캡처 원본과 블러 작업 파일(민감)
+assets/img/real/
+*.marked.png
+*.marked.jpg
+
+# 작성용 내부 문서(공개 안 함)
+docs/
+
+# OS/편집기 부산물
+.DS_Store
+Thumbs.db
+*.swp

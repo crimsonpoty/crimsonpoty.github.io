@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>crimsonpoty 포트폴리오</title>
+<link rel="icon" href="data:,">
+<!-- Pretendard 는 보강 글꼴. CDN 이 막히면 맑은 고딕으로 표시된다. -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<script>
+  // 테마 결정 순서: 저장값 > ?theme 파라미터 > 시스템 설정. 깜빡임을 막으려 head 에서 먼저 적용.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = new URLSearchParams(location.search).get("theme");
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <span class="brand" id="brand">crimsonpoty</span>
+  <span class="links">
+    <a href="#change">변화</a>
+    <a href="#ai">AI 를 쓰는 방식</a>
+    <a href="#work">프로젝트</a>
+    <button class="themebtn" id="themebtn" type="button" aria-label="테마 전환">다크</button>
+  </span>
+</div></nav>
+
+<main class="wrap">
+  <header class="hero">
+    <h1 id="headline"></h1>
+    <p class="lead" id="tagline"></p>
+    <p class="intro" id="intro"></p>
+    <div class="chips" id="caps"></div>
+  </header>
+
+  <div class="metrics" id="metrics"></div>
+  <div class="banner" id="note"></div>
+
+  <section id="change">
+    <div class="sec-head">
+      <h2 id="tl-head"></h2>
+      <p id="tl-intro"></p>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <section id="ai">
+    <div class="sec-head">
+      <h2>AI 를 쓰는 방식</h2>
+      <p id="ai-intro"></p>
+    </div>
+    <div class="ai-items" id="ai-items"></div>
+    <div class="label" id="patterns-head"></div>
+    <ul class="patterns" id="patterns"></ul>
+    <p class="note" id="ai-note"></p>
+  </section>
+
+  <section id="stack-sec">
+    <div class="sec-head"><h2 id="stack-head"></h2></div>
+    <div class="stackgroups" id="stack"></div>
+  </section>
+
+  <section id="work">
+    <div class="sec-head">
+      <h2>대표 프로젝트</h2>
+      <p>프로젝트마다 목적, 확인된 결과, 검증을 함께 적었습니다. 역할과 대표 수치는 왼쪽에 있습니다.</p>
+    </div>
+    <div class="filter" id="filter"></div>
+    <div id="cases"></div>
+  </section>
+</main>
+
+<button class="totop" id="totop" type="button" aria-label="맨 위로">맨 위로</button>
+
+<footer><div class="wrap">
+  <span id="foot"></span>
+  <span class="contacts" id="contacts"></span>
+</div></footer>
+
+<script src="data/portfolio.generalized.js"></script>
+<script src="assets/js/render.js"></script>
+<script>renderPortfolio();</script>
+</body>
+</html>
