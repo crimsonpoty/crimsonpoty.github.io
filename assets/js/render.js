@@ -274,8 +274,8 @@
 
     var featured = P.projects.filter(function (p) { return p.featured; });
     var rest = P.projects.filter(function (p) { return !p.featured; });
-    el("cases").innerHTML = featured.map(caseHTML).join("");
-    el("compact").innerHTML = rest.map(compactHTML).join("");
+    if (el("cases")) el("cases").innerHTML = featured.map(caseHTML).join("");
+    if (el("compact")) el("compact").innerHTML = rest.map(compactHTML).join("");
 
     if (P.gallery && el("gallery-head")) {
       fill("gallery-head", P.gallery.head);
