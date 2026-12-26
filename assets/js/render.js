@@ -146,17 +146,15 @@
     return '<div class="diagram">' + lab + '<div class="dg-flow">' + nodes + "</div>" + note + "</div>";
   }
 
-  function dataTags(p) { return ' data-tags="' + esc((p.tags || []).join("|")) + '"'; }
-
   function caseHTML(p) {
-    return '<article class="case"' + dataTags(p) + ">" +
+    return '<article class="case">' +
       '<aside>' +
         '<div class="role">' + esc(p.role) + "</div>" +
         asideMetricHTML(p) +
         '<div class="tags">' + tags(p.tags) + "</div>" +
       "</aside>" +
       '<div class="body">' +
-        "<h3>" + esc(p.title) + "</h3>" +
+        "<h4>" + esc(p.title) + "</h4>" +
         '<p class="purpose">' + esc(p.purpose) + "</p>" +
         linksHTML(p) +
         '<ul class="results">' + li(p.results) + "</ul>" +
@@ -175,32 +173,9 @@
   }
 
   function compactHTML(p) {
-    return '<div class="crow"' + dataTags(p) + '><span class="ct">' + esc(p.title) + '</span>' +
+    return '<div class="crow"><span class="ct">' + esc(p.title) + '</span>' +
       '<span class="cr">' + esc(p.role) + '</span>' +
       '<span class="cres">' + esc(p.short || (p.results && p.results[0]) || "") + "</span></div>";
-  }
-
-  // 태그 필터 (대표 케이스와 목록을 선택한 태그로 거른다)
-  function setupFilter() {
-    var bar = el("filter");
-    if (!bar) return;
-    // 두 개 이상 프로젝트에 나오는 태그만 필터로 쓴다 (너무 많으면 지저분하다).
-    var count = {};
-    P.projects.forEach(function (p) { (p.tags || []).forEach(function (t) { count[t] = (count[t] || 0) + 1; }); });
-    var all = Object.keys(count).filter(function (t) { return count[t] >= 2; })
-      .sort(function (a, b) { return count[b] - count[a]; });
-    var buttons = ['<button class="chipbtn on" data-tag="">전체</button>']
-      .concat(all.map(function (t) { return '<button class="chipbtn" data-tag="' + esc(t) + '">' + esc(t) + "</button>"; }));
-    bar.innerHTML = buttons.join("");
-    bar.addEventListener("click", function (e) {
-      var b = e.target.closest("button"); if (!b) return;
-      var tag = b.getAttribute("data-tag");
-      Array.prototype.forEach.call(bar.querySelectorAll("button"), function (x) { x.classList.toggle("on", x === b); });
-      Array.prototype.forEach.call(document.querySelectorAll("[data-tags]"), function (node) {
-        var has = !tag || ("|" + node.getAttribute("data-tags") + "|").indexOf("|" + tag + "|") >= 0;
-        node.style.display = has ? "" : "none";
-      });
-    });
   }
 
   function setupTheme() {
@@ -221,6 +196,29 @@
         apply(now === "dark" ? "light" : "dark");
       });
     }
+  }
+
+  function setupNavigation() {
+    var nav = document.querySelector(".nav");
+    function updateOffset() {
+      document.documentElement.style.setProperty("--nav-height", Math.ceil(nav.getBoundingClientRect().height) + "px");
+    }
+    updateOffset();
+    if (typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(updateOffset).observe(nav);
+    }
+
+    var menu = el("project-menu");
+    var toggle = menu.querySelector("summary");
+    document.addEventListener("click", function (e) {
+      if (menu.open && (!menu.contains(e.target) || e.target.closest("a"))) menu.open = false;
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.open) {
+        menu.open = false;
+        toggle.focus({ preventScroll: true });
+      }
+    });
   }
 
   function setupTop() {
@@ -295,6 +293,11 @@
     if (el("cases")) el("cases").innerHTML = featured.map(caseHTML).join("");
     if (el("compact")) el("compact").innerHTML = rest.map(compactHTML).join("");
 
+    if (P.company_projects) {
+      set("cases-imedisin", caseHTML(P.company_projects.imedisin));
+      set("cases-kaon", caseHTML(P.company_projects.kaon));
+    }
+
     if (P.gallery && el("gallery-head")) {
       fill("gallery-head", P.gallery.head);
       fill("gallery-intro", P.gallery.intro || "");
@@ -309,8 +312,8 @@
         (P.quote.who ? "<cite>" + esc(P.quote.who) + "</cite>" : "") + "</blockquote>");
     }
 
-    setupFilter();
     setupTheme();
+    setupNavigation();
     setupTop();
   };
 })();
