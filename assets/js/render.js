@@ -32,6 +32,11 @@
       var imgs = im.pair.map(function (s) { return '<img src="' + esc(s) + '" alt="" loading="lazy">'; }).join("");
       return '<figure class="shot compare"><div class="pair">' + imgs + "</div>" + cap + "</figure>";
     }
+    if (im.src && im.demo && window.PortfolioDemo && window.PortfolioDemo.has(im.demo)) {   // 누르면 시뮬레이션을 여는 이미지
+      return '<figure class="shot"><button type="button" class="demo-shot" data-demo="' + esc(im.demo) + '" aria-haspopup="dialog">' +
+        '<img src="' + esc(im.src) + '" alt="" loading="lazy"><span class="demo-run">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>시뮬레이션 실행</span></button>' + cap + "</figure>";
+    }
     if (im.src) return '<figure class="shot"><img src="' + esc(im.src) + '" alt="" loading="lazy">' + cap + "</figure>";
     return "";
   }
@@ -81,9 +86,12 @@
     return '<figure class="codewrap">' + cap + "<pre><code>" + esc(c.text) + "</code></pre></figure>";
   }
 
+  // 하나 또는 여러 개(배열). items 가 있으면 본문 아래에 목록으로 붙인다
   function detailsHTML(d) {
+    if (Array.isArray(d)) return d.map(detailsHTML).join("");
     if (!d || !d.summary) return "";
-    return "<details class=\"more\"><summary>" + esc(d.summary) + "</summary><p>" + esc(d.body || "") + "</p></details>";
+    return "<details class=\"more\"><summary>" + esc(d.summary) + "</summary>" + (d.body ? "<p>" + esc(d.body) + "</p>" : "") +
+      (d.items ? "<ul>" + li(d.items) + "</ul>" : "") + "</details>";
   }
 
   function meterHTML(m) {
@@ -315,5 +323,6 @@
     setupTheme();
     setupNavigation();
     setupTop();
+    if (window.PortfolioDemo) window.PortfolioDemo.setup();
   };
 })();

@@ -190,6 +190,21 @@ figure.shot figcaption { font-size: var(--fs-sm); color: var(--muted); margin-to
 figure.shot.compare .pair { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
 #cases-imedisin figure.shot.compare img { width: 100%; aspect-ratio: 583 / 473; object-fit: contain; background: #fff; }
 
+/* 이미지 위의 시뮬레이션 실행 버튼 (창의 스타일은 demo.css 를 누를 때 읽는다) */
+figure.shot .demo-shot { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; }
+figure.shot .demo-shot img { width: 100%; aspect-ratio: 16 / 9; }   /* 늦게 받아도 본문이 밀리지 않는다 */
+.demo-run { position: absolute; right: .9rem; bottom: .9rem; display: inline-flex; align-items: center; gap: .5rem;
+  padding: .7rem 1.2rem; border-radius: 999px; background: var(--accent); color: var(--bg); font-weight: 700; font-size: var(--fs-base);
+  white-space: nowrap; box-shadow: 0 6px 24px rgba(0, 0, 0, .35); transition: transform .15s; }
+.demo-run svg { width: 1.15rem; height: 1.15rem; }
+.demo-shot:hover .demo-run { transform: scale(1.05); }
+.demo-shot:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 10px; }
+.demo-shot.busy .demo-run { opacity: .7; }
+@media (max-width: 700px) {
+  .demo-run { right: 50%; bottom: 50%; transform: translate(50%, 50%); }
+  .demo-shot:hover .demo-run { transform: translate(50%, 50%); }
+}
+
 .callout { margin: 1rem 0 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
 .callout .row { display: grid; grid-template-columns: 5rem 1fr; gap: .9rem; padding: .7rem .9rem; }
 .callout .row + .row { border-top: 1px solid var(--border); }
@@ -270,6 +285,9 @@ ol.steps li { margin: .25rem 0; }
 details.more { margin: 1rem 0 0; border: 1px solid var(--border); border-radius: 10px; padding: .6rem .9rem; }
 details.more summary { cursor: pointer; font-size: var(--fs-sm); font-weight: 700; color: var(--accent); }
 details.more p { margin: .6rem 0 0; font-size: var(--fs-sm); color: var(--muted); }
+details.more ul { margin: .5rem 0 0; padding-left: 1.1rem; font-size: var(--fs-sm); color: var(--muted); }
+details.more li { margin: .3rem 0; }
+details.more + details.more { margin-top: .5rem; }
 
 /* 기술 스택 */
 .stackgroup { display: grid; grid-template-columns: 8rem minmax(0, 1fr); align-items: start;
@@ -323,5 +341,5 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .totop { transition: none; }
+  .totop, .demo-run { transition: none; }
 }
