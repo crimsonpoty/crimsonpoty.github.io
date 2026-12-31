@@ -114,7 +114,7 @@
         '<div class="mon-seg"><button type="button" data-act="view" data-v="monitoring">Monitoring</button><button type="button" data-act="view" data-v="summary">Summary</button></div>' +
         '<button type="button" class="mon-hbtn" data-act="reset">' + BELL + 'All Alarm Reset</button><button type="button" class="mon-hbtn" data-act="list">' + BELL + 'View All Alarm</button>' +
         '<div class="mon-pages"><button type="button" data-act="page" data-v="0" aria-label="1 페이지">1</button><button type="button" data-act="page" data-v="1" aria-label="2 페이지">2</button></div>' +
-        '<span class="mon-user">관리자</span><span class="mon-clock"></span></div>' +
+        '<span class="mon-user">User</span><span class="mon-clock"></span></div>' +
       '<div class="mon-body"></div><div class="mon-pop" hidden></div>';
     var body = root.querySelector(".mon-body"), pop = root.querySelector(".mon-pop"), clockEl = root.querySelector(".mon-clock");
     var cells = [], built = "", tick = {};

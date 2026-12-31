@@ -91,7 +91,16 @@
     if (Array.isArray(d)) return d.map(detailsHTML).join("");
     if (!d || !d.summary) return "";
     return "<details class=\"more\"><summary>" + esc(d.summary) + "</summary>" + (d.body ? "<p>" + esc(d.body) + "</p>" : "") +
-      (d.items ? "<ul>" + li(d.items) + "</ul>" : "") + "</details>";
+      timingHTML(d.timing) + (d.items ? "<ul>" + li(d.items) + "</ul>" : "") + "</details>";
+  }
+
+  function timingHTML(t) {
+    if (!t) return "";
+    var max = Math.max(t.before, t.after);
+    return '<figure class="timing">' +
+      '<div>개선 전' + meterHTML({ value: t.before, max: max, prefix: "약 ", suffix: "초" }) + "</div>" +
+      '<div>개선 후' + meterHTML({ value: t.after, max: max, suffix: "초" }) + "</div>" +
+      "<figcaption>" + esc(t.condition) + "</figcaption></figure>";
   }
 
   function meterHTML(m) {
@@ -99,7 +108,7 @@
     var max = m.max || 100, pct = Math.max(0, Math.min(100, m.value / max * 100));
     var head = m.label ? '<div class="label">' + esc(m.label) + "</div>" : "";
     return head + '<div class="meter"><div class="bar"><span style="width:' + pct.toFixed(1) + '%"></span></div>' +
-      '<span class="val">' + esc(m.value + (m.suffix || "")) + "</span></div>";
+      '<span class="val">' + esc((m.prefix || "") + m.value + (m.suffix || "")) + "</span></div>";
   }
 
   function factsHTML(f) {

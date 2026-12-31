@@ -94,7 +94,7 @@
     var opts = function (a, v) { return a.map(function (x) { return '<option' + (x === v ? " selected" : "") + ">" + x + "</option>"; }).join(""); };
     root.className = "demo-app ana";
     root.innerHTML =
-      '<div class="a-head"><b class="a-logo">심전도 분석</b><span class="a-case">CASE-0001. 가상 환자. F.</span><span class="a-birth">1970-01-01</span><span class="a-user">관리자</span></div>' +
+      '<div class="a-head"><b class="a-logo">심전도 분석</b><span class="a-case">CASE-0001. 가상 환자. F.</span><span class="a-birth">1970-01-01</span><span class="a-user">User</span></div>' +
       '<div class="a-tabs">' + TABS.map(function (x) {
         var on = x === "Regions" || x === "Full Disclosure";
         return '<button type="button" data-act="' + (on ? "tab" : "none") + '" data-v="' + x + '"' + (on ? "" : ' class="na" title="이 시뮬레이션에서는 Regions 와 Full Disclosure 를 볼 수 있습니다"') + ">" + x + "</button>";

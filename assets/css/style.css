@@ -240,6 +240,14 @@ figure.shot .demo-shot img { width: 100%; aspect-ratio: 16 / 9; }   /* 늦게 �
 .meter .bar span { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
 .meter .val { font-size: var(--fs-sm); font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 
+.timing { margin: .8rem 0; font-size: var(--fs-sm); }
+.timing > div { display: flex; align-items: center; gap: .7rem; font-weight: 700; }
+.timing .meter { flex: 1; margin: 0; }
+.timing .val { min-width: 4em; text-align: right; }
+.timing > div:first-child .bar span { background: var(--muted); }
+.timing > div + div .val { color: var(--accent); }
+.timing figcaption { margin-top: .35rem; color: var(--muted); }
+
 /* 키-값 정보 양식 */
 dl.facts { display: grid; grid-template-columns: auto 1fr; gap: .3rem 1rem; margin: .2rem 0 0; }
 dl.facts .fact { display: contents; }
